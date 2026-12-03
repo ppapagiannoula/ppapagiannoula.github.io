@@ -12,9 +12,19 @@
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
           <path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3z" />
           @if (sound.enabled()) {
-            <path fill="none" stroke="currentColor" stroke-width="2" d="M15 8v8m4-11v14" />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              d="M15 8v8m4-11v14"
+            />
           } @else {
-            <path fill="none" stroke="currentColor" stroke-width="2" d="m15 9 6 6m0-6-6 6" />
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              d="m15 9 6 6m0-6-6 6"
+            />
           }
         </svg>
       </button>
