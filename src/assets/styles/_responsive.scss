@@ -148,20 +148,18 @@ app-portfolio-home {
   }
 }
 
-// Keep the mobile home tools dock in the page flow at the end of Contact.
-@media (max-width: 760px) {
-  .site:not(.traces-active) > app-web-tools {
-    display: block;
-    position: sticky;
-    bottom: max(14px, env(safe-area-inset-bottom));
-    z-index: 20;
-    width: min(420px, calc(100% - 28px));
-    margin: 0 14px max(14px, env(safe-area-inset-bottom)) auto;
-  }
+// Keep the home tools dock in the page flow so Contact can scroll clear of it.
+.site:not(.traces-active) > app-web-tools {
+  display: block;
+  position: sticky;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 20;
+  width: min(420px, calc(100% - 28px));
+  margin: 0 14px max(14px, env(safe-area-inset-bottom)) auto;
+}
 
-  .site:not(.traces-active) > app-web-tools .toolbox {
-    position: static;
-    width: 100%;
-    max-width: none;
-  }
+.site:not(.traces-active) > app-web-tools .toolbox {
+  position: static;
+  width: 100%;
+  max-width: none;
 }
