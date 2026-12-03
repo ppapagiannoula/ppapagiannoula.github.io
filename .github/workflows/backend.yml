@@ -1,0 +1,59 @@
+
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'compose.integration.yaml'
+      - 'scripts/integration.sh'
+      - '.github/workflows/backend.yml'
+
+  pull_request:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - 'compose.integration.yaml'
+      - 'scripts/integration.sh'
+      - '.github/workflows/backend.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: backend
+        run: npm ci
+
+      - name: Security audit
+        working-directory: backend
+        run: npm audit --audit-level=high
+
+      - name: Validation tests
+        working-directory: backend
+        run: npm test
+
+      - name: TypeScript build
+        working-directory: backend
+        run: npm run build
+
+      - name: Integration tests
+        run: npm run test:integration
