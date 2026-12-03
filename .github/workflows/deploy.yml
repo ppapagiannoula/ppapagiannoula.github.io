@@ -1,3 +1,4 @@
+
 name: Deploy portfolio
 
 on:
@@ -17,30 +18,61 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
 
-      - run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-      - run: npm run build:pages
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test -- --watch=false
+
+      - name: Security audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Validate API configuration
+        env:
+          TRACES_API_URL: ${{ vars.TRACES_API_URL }}
+        run: |
+          if [ -z "$TRACES_API_URL" ]; then
+            echo "TRACES_API_URL is missing"
+            exit 1
+          fi
+
+      - name: Production build
+        run: npm run build:pages
         env:
           TRACES_API_URL: ${{ vars.TRACES_API_URL }}
 
-      - uses: actions/configure-pages@v5
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist/ppapagiannoula.github.io/browser
 
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
