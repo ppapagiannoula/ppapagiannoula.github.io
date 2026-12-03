@@ -1,0 +1,183 @@
+<div class="circuit-heading">
+  <small>CONTACT CIRCUIT / 003</small><small>{{ count() }} / 3 CONNECTED</small>
+</div>
+<svg
+  #board
+  role="group"
+  viewBox="0 0 360 224"
+  aria-label="Interactive breadboard"
+  (pointermove)="move($event, board)"
+  (pointerup)="end($event, board)"
+  (pointercancel)="cancel($event)"
+  (lostpointercapture)="cancel($event)"
+>
+  <rect x="12" y="10" width="336" height="190" rx="8" class="board" />
+  <rect
+    x="22"
+    y="99"
+    width="316"
+    height="10"
+    rx="2"
+    fill="var(--ink)"
+    opacity=".2"
+  />
+  <path d="M25 25H335M25 190H335" stroke="var(--circuit-mail)" />
+  <path d="M25 35H335M25 180H335" stroke="var(--circuit-github)" />
+  @for (x of columns; track x) {
+    @for (y of rows; track y) {
+      <rect
+        [attr.x]="x - 1.6"
+        [attr.y]="y - 1.6"
+        width="3.2"
+        height="3.2"
+        rx=".6"
+        class="hole"
+      />
+    }
+  }
+  @for (c of channels; track c.name; let i = $index) {
+    <path
+      [attr.d]="
+        'M' +
+        c.x +
+        ' 35V59 M' +
+        c.x +
+        ' 70V126 M' +
+        c.x +
+        ' 148H' +
+        (c.x + 10) +
+        'V159'
+      "
+      stroke="var(--ink)"
+      stroke-width="1"
+      fill="none"
+    />
+    <rect
+      [attr.x]="c.x - 5"
+      y="59"
+      width="10"
+      height="22"
+      rx="4"
+      fill="var(--secondary)"
+      stroke="var(--ink)"
+      stroke-width=".7"
+    />
+    <path
+      [attr.d]="'M' + (c.x - 4) + ' 65h8m-8 5h8m-8 5h8'"
+      stroke="var(--accent)"
+      stroke-width="2"
+    />
+    <circle
+      [attr.cx]="c.x"
+      cy="137"
+      r="15"
+      [attr.fill]="c.color"
+      [attr.opacity]="(result()?.currents?.[i] ?? 0) / 25"
+      [class.energized]="(result()?.currents?.[i] ?? 0) > 0"
+    />
+    <circle
+      [attr.cx]="c.x"
+      cy="137"
+      r="8"
+      [attr.fill]="
+        (result()?.currents?.[i] ?? 0) > 0 ? c.color : 'var(--secondary)'
+      "
+      stroke="var(--ink)"
+    />
+    <circle
+      [attr.cx]="c.x + 10"
+      cy="159"
+      r="5"
+      fill="none"
+      [attr.stroke]="c.color"
+      stroke-width="2"
+    />
+    <path
+      [attr.d]="wire(i)"
+      [attr.stroke]="c.color"
+      stroke-width="3.5"
+      fill="none"
+      stroke-linecap="round"
+    />
+    <circle
+      class="plug"
+      role="button"
+      tabindex="0"
+      [attr.aria-label]="c.name + ' cable'"
+      [attr.aria-pressed]="connected()[i]"
+      (keydown.enter)="toggle(i)"
+      (keydown.space)="$event.preventDefault(); toggle(i)"
+      [attr.cx]="endpoint(i).x"
+      [attr.cy]="endpoint(i).y"
+      r="7"
+      [attr.fill]="c.color"
+      stroke="var(--ink)"
+      (pointerdown)="start($event, i, board)"
+    />
+    <text [attr.x]="c.x" y="216" text-anchor="middle">
+      {{ c.name }} {{ connected()[i] ? "✓" : "○" }}
+    </text>
+  }
+</svg>
+<small
+  >Drag cable ends to their matching rings. Keyboard: focus a plug and press
+  Enter or Space.</small
+>
+<label
+  >Supply {{ voltage() }} V
+  <input
+    type="range"
+    min="0"
+    max="5"
+    step="0.1"
+    [value]="voltage()"
+    (input)="changeVoltage($event)"
+/></label>
+<label
+  >Resistance {{ resistance() }} Ω
+  <input
+    type="range"
+    min="220"
+    max="1000"
+    step="10"
+    [value]="resistance()"
+    (input)="changeResistance($event)"
+/></label>
+<div class="circuit-status" aria-live="polite">
+  {{ status() }}
+  @if (result(); as r) {
+    <br />Total current: {{ r.total.toFixed(2) }} mA · Resistor power:
+    {{ r.power.toFixed(2) }} mW<br />
+    @for (c of channels; track c.name; let i = $index) {
+      <span>{{ c.name }} {{ r.currents[i].toFixed(2) }} mA · </span>
+    }
+  }
+</div>
+<small
+  >Python / WebAssembly / Web Worker · Fixed LED forward-voltage model</small
+>
+
+<div class="contact-actions" aria-label="Connected contact channels">
+  @if (connected()[0]) {
+    <button
+      type="button"
+      (click)="state.copyEmail()"
+      aria-label="Copy email address"
+    >
+      {{ state.copied() ? "Copied!" : "Mail" }}
+    </button>
+  }
+  @if (connected()[1]) {
+    <a href="https://github.com/ppapagiannoula" target="_blank" rel="noopener"
+      >GitHub</a
+    >
+  }
+  @if (connected()[2]) {
+    <a
+      href="https://www.linkedin.com/in/paraskevi-papagiannoula/"
+      target="_blank"
+      rel="noopener"
+      >LinkedIn</a
+    >
+  }
+</div>

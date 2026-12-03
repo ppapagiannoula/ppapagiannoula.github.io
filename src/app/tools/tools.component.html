@@ -1,0 +1,173 @@
+<aside class="toolbox">
+  <div class="bar">
+    <span>WEB TOOLS</span>
+    <div class="tool-header-actions">
+      <button
+        class="sound-toggle"
+        aria-label="Sound effects"
+        type="button"
+        [attr.aria-pressed]="sound.enabled()"
+        (click)="sound.toggle()"
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path fill="currentColor" d="M3 9h4l5-5v16l-5-5H3z" />
+          @if (sound.enabled()) {
+            <path fill="none" stroke="currentColor" stroke-width="2" d="M15 8v8m4-11v14" />
+          } @else {
+            <path fill="none" stroke="currentColor" stroke-width="2" d="m15 9 6 6m0-6-6 6" />
+          }
+        </svg>
+      </button>
+      <button
+        type="button"
+        aria-label="Web tools"
+        [attr.aria-expanded]="s.tool()"
+        (click)="drawing.finish(); s.tool.set(!s.tool())"
+      >
+        {{ s.tool() ? "−" : "+" }}
+      </button>
+    </div>
+  </div>
+  @if (s.tool()) {
+    <div class="tooltabs">
+      @for (m of ["draw", "skin", "status"]; track m) {
+        <button
+          [class.on]="s.mode() === m"
+          (click)="drawing.finish(); s.mode.set(m)"
+        >
+          {{ m }}
+        </button>
+      }
+    </div>
+    <div class="toolbody">
+      @if (s.mode() === "draw") {
+        <div class="body-copy">
+          Leave a little artwork. Leave a public trace.
+        </div>
+        <div class="draw-controls">
+          <div class="ink-control">
+            Ink
+            <app-pixel-color
+              label="ink"
+              [value]="drawing.pen()"
+              (changed)="drawing.pen.set($event)"
+            />
+          </div>
+          <label
+            >Size
+            <input
+              type="range"
+              min="1"
+              max="15"
+              [value]="drawing.width()"
+              (input)="drawing.width.set(s.numeric($event))"
+          /></label>
+          <button (click)="drawing.undo()">Undo</button>
+          <button (click)="drawing.clearDrawing()">Clear</button>
+          <button
+            [disabled]="!drawing.strokes().length"
+            (click)="
+              drawing.finish();
+              archive.open({ kind: 'drawing', strokes: drawing.strokes() })
+            "
+          >
+            Leave a trace</button
+          ><button (click)="drawing.exportDrawing()">Export SVG ↓</button>
+        </div>
+        <svg
+          id="drawing-board"
+          class="drawing"
+          viewBox="0 0 300 180"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-label="Freehand drawing canvas"
+          (pointerdown)="drawing.draw($event, true)"
+          (pointermove)="drawing.draw($event, false)"
+          (pointerup)="drawing.finish($event)"
+          (pointercancel)="drawing.finish($event)"
+          (lostpointercapture)="drawing.finish($event)"
+        >
+          <rect width="300" height="180" fill="white" />
+          @for (d of drawing.strokes(); track $index) {
+            <path
+              [attr.d]="d.d"
+              fill="none"
+              [attr.stroke]="d.color"
+              [attr.stroke-width]="d.width"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          }
+        </svg>
+        <div class="body-copy" aria-live="polite">
+          {{ drawing.drawingStatus() }}
+        </div>
+      } @else if (s.mode() === "skin") {
+        @for (c of ["electric", "candy", "mono"]; track c) {
+          <button
+            class="skin-choice"
+            [attr.data-skin]="c"
+            [attr.aria-pressed]="s.theme() === c"
+            (click)="s.setTheme(c)"
+          >
+            {{ c === "electric" ? "acid" : c }}
+            <span class="skin-swatches" aria-hidden="true"
+              ><i></i><i></i><i></i
+            ></span>
+          </button>
+        }
+        <div class="theme-palette-heading">
+          Custom palette
+          <button type="button" (click)="s.setTheme(s.theme())">Reset</button>
+        </div>
+        <div class="theme-palette">
+          @for (key of tokenKeys; track key) {
+            <div class="theme-token">
+              <span>{{ key }}</span
+              ><app-pixel-color
+                [label]="key"
+                [value]="s.themes.tokens()[key]"
+                (changed)="s.themes.setToken(key, $event)"
+              />
+            </div>
+          }
+        </div>
+        <div class="body-copy theme-checks">
+          @for (check of s.themes.checks(); track check.key) {
+            <div>
+              Text / {{ check.key }}: {{ check.ratio.toFixed(2) }}:1 ·
+              {{ check.ratio >= 4.5 ? "AA pass" : "AA fail" }}
+            </div>
+          }
+          <div>
+            Accent / surface: {{ s.themes.accentContrast().toFixed(2) }}:1
+          </div>
+        </div>
+        <div class="theme-actions">
+          <button
+            (click)="
+              s.downloadJson('portfolio-theme.json', s.themes.exportConfig())
+            "
+          >
+            Export theme JSON</button
+          ><button
+            (click)="
+              archive.open({ kind: 'theme', theme: s.themes.exportConfig() })
+            "
+          >
+            Leave a trace
+          </button>
+        </div>
+        <label
+          >Import theme JSON
+          <input
+            type="file"
+            accept="application/json,.json"
+            (change)="s.themes.importFile($event)"
+        /></label>
+        <div aria-live="polite">{{ s.themes.status() }}</div>
+      } @else {
+        <app-runtime-inspector />
+      }
+    </div>
+  }
+</aside>

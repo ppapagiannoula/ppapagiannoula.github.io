@@ -1,0 +1,252 @@
+.site {
+  background: #e5e5e5;
+  --accent: #2100ef;
+  --pop: #f9a9dc;
+}
+
+header {
+  background: #fff;
+  border-bottom: 3px solid #111;
+  padding: 12px 2vw;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header nav a {
+  font: bold 15px Arial;
+  text-transform: uppercase;
+}
+
+main {
+  max-width: 1450px;
+  margin: auto;
+}
+
+.front {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border: 2px solid #111;
+  margin: 18px 2vw 0;
+  background: #fff;
+}
+
+.front section {
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+#about {
+  position: relative;
+  min-height: 410px;
+  background: var(--pop);
+  overflow: hidden;
+  border-right: 2px solid #111;
+}
+
+.introcopy {
+  position: relative;
+  z-index: 1;
+  padding: 22px;
+}
+
+.introcopy .heading-display {
+  font-size: clamp(48px, 6.6vw, 112px);
+  letter-spacing: -0.08em;
+  line-height: 0.83;
+  margin: 25px 0;
+}
+
+.introcopy .body-copy {
+  font-size: 19px;
+}
+
+.strip,
+.bar {
+  background: #2100ef;
+  color: white;
+  padding: 8px 12px;
+  font: bold 13px monospace;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project {
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-bottom: 2px solid #111;
+  padding: 12px;
+  background: white;
+  color: #111;
+  min-height: 140px;
+}
+
+.project img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.project strong {
+  display: block;
+  font-size: clamp(24px, 3vw, 45px);
+  line-height: 0.95;
+  margin: 7px 0;
+}
+
+.project:hover {
+  background: #d9ff00;
+  color: #111;
+}
+
+.ticker {
+  margin: 0 2vw;
+  background: #d9ff00;
+  border: 2px solid #111;
+  border-top: 0;
+  font: bold 14px monospace;
+}
+
+#work,
+footer {
+  margin: 18px 2vw;
+  padding: 20px;
+  background: white;
+  border: 2px solid #111;
+}
+
+.heading-section {
+  font-size: 38px;
+  letter-spacing: -0.05em;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #130b367a;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.project-popup {
+  background: white;
+  border: 2px solid #111;
+  box-shadow: 8px 8px #111;
+  animation: pop 0.25s ease-out;
+}
+
+.project-popup .bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.bar button {
+  padding: 0 8px;
+  font: bold 20px monospace;
+  background: white;
+  color: #111;
+}
+
+.toolbox {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  background: white;
+  border: 2px solid #111;
+  box-shadow: 4px 4px #111;
+  z-index: 20;
+}
+
+.tooltabs {
+  gap: 2px;
+  padding: 4px;
+}
+
+.tooltabs button {
+  padding: 7px 2px;
+  font: 11px monospace;
+}
+
+.tooltabs .on {
+  background: #2100ef;
+  color: white;
+}
+
+.toolbody {
+  padding: 8px;
+}
+
+.toolbody svg {
+  width: 100%;
+  display: block;
+  border: 1px solid #111;
+}
+
+.drawing {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.toolbody label {
+  display: flex;
+  justify-content: space-between;
+  font: 12px monospace;
+}
+
+.toolbody .body-copy {
+  margin: 5px;
+}
+
+footer {
+  margin-bottom: 70px;
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(25px) scale(0.92);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 760px) {
+  .front {
+    grid-template-columns: 1fr;
+  }
+
+  #about {
+    border-right: 0;
+    border-bottom: 2px solid #111;
+    min-height: 340px;
+  }
+
+  .introcopy {
+    max-width: 85%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-popup {
+    animation: none;
+  }
+}
+
+.project-native-dialog {
+  padding: 0;
+  color: var(--ink);
+  background: var(--pop);
+  max-width: calc(100vw - 40px);
+}
+.project-native-dialog::backdrop {
+  background: #130b367a;
+}

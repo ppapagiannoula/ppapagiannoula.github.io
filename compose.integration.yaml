@@ -1,0 +1,38 @@
+name: ppapagiannoula-integration
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: traces_test
+      POSTGRES_USER: traces_test
+      POSTGRES_PASSWORD: integration-only
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U traces_test -d traces_test]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://traces_test:integration-only@db:5432/traces_test
+      ALLOWED_ORIGINS: http://localhost:4200
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://localhost:3000/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  tests:
+    build: ./backend
+    command: [node, --test, integration.test.cjs]
+    environment:
+      TRACES_INTEGRATION: isolated
+      TEST_API_URL: http://api:3000
+      TEST_DATABASE_URL: postgres://traces_test:integration-only@db:5432/traces_test
+    depends_on:
+      api:
+        condition: service_healthy

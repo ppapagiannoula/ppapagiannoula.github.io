@@ -1,0 +1,26 @@
+{
+  "name": "traces-api",
+  "private": true,
+  "scripts": {
+    "start": "node dist/src.js",
+    "test": "node --test validation.test.cjs",
+    "build": "tsc --outDir dist"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.0",
+    "pg": "^8.13.0",
+    "ws": "^8.18.0",
+    "express": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "@types/ws": "^8.5.0",
+    "@types/express": "^5.0.0"
+  }
+}

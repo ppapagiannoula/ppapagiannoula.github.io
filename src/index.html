@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Paraskevi Papagiannoula — Software Engineer</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Front-end software engineer and mathematics graduate based in Athens. Angular, reactive applications, creative coding and interactive graphics."
+    />
+    <link rel="canonical" href="https://ppapagiannoula.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Paraskevi Papagiannoula | Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Software engineering, mathematics and interactive projects."
+    />
+    <meta property="og:url" content="https://ppapagiannoula.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Paraskevi Papagiannoula",
+        "jobTitle": "Front-end Software Engineer",
+        "url": "https://ppapagiannoula.github.io/",
+        "sameAs": [
+          "https://github.com/ppapagiannoula",
+          "https://www.linkedin.com/in/paraskevi-papagiannoula/"
+        ]
+      }
+    </script>
+    <script>
+      let savedRoute;
+      try {
+        savedRoute = sessionStorage.getItem("portfolio-route");
+      } catch {
+        /* Storage is optional. */
+      }
+      if (savedRoute && location.pathname === "/") {
+        try {
+          sessionStorage.removeItem("portfolio-route");
+        } catch {
+          /* Storage is optional. */
+        }
+        if (/^\/traces(?:\?|$)/.test(savedRoute))
+          history.replaceState(null, "", savedRoute);
+      }
+      if (location.hash === "#traces" || location.hash === "#home") {
+        history.replaceState(
+          null,
+          "",
+          location.hash === "#traces" ? "/traces" : "/",
+        );
+      }
+      if (
+        !["/", "/index.html", "/traces", "/traces/"].includes(location.pathname)
+      ) {
+        const original = location.pathname + location.search;
+        location.replace("/404.html?route=" + encodeURIComponent(original));
+      }
+    </script>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" />
+  </head>
+
+  <body>
+    <script src="/sound-effects.js"></script>
+    <script src="/intro.js"></script>
+    <app-root></app-root>
+  </body>
+</html>

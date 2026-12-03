@@ -1,0 +1,65 @@
+<div
+  class="pixel-picker"
+  tabindex="-1"
+  (focusout)="outside($event)"
+  (keydown.escape)="open.set(false)"
+>
+  <button
+    type="button"
+    class="pixel-current"
+    [style.background]="value()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-label]="'Choose ' + label() + ' colour'"
+    (click)="toggle()"
+    tabindex="0"
+  ></button>
+  @if (open()) {
+    <div class="pixel-pop">
+      <div
+        class="pixel-field"
+        tabindex="0"
+        role="slider"
+        aria-label="Saturation and brightness; use arrow keys"
+        [attr.aria-valuenow]="sat()"
+        [attr.aria-valuetext]="value()"
+        (pointerdown)="down($event)"
+        (pointermove)="move($event)"
+        (keydown)="keys($event)"
+      >
+        @for (c of colors(); track $index) {
+          <span [style.background]="c" aria-hidden="true"></span>
+        }
+        <i
+          class="pixel-marker"
+          [style.left.%]="sat() * 100"
+          [style.top.%]="(1 - light()) * 100"
+          aria-hidden="true"
+        ></i>
+      </div>
+      <input
+        type="range"
+        min="0"
+        max="359"
+        [value]="hue()"
+        aria-label="Hue"
+        (input)="setHue($event)"
+      /><button
+        type="button"
+        [disabled]="!samplingSupported"
+        (click)="sample()"
+        aria-label="Pick colour from screen"
+      >
+        Eyedropper
+      </button>
+      @if (!samplingSupported) {
+        <small>Screen sampling unavailable in this browser</small>
+      }
+      <input
+        aria-label="Hex colour"
+        maxlength="7"
+        [value]="value()"
+        (change)="hex($event)"
+      />
+    </div>
+  }
+</div>

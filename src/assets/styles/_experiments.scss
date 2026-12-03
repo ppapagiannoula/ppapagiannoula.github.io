@@ -1,0 +1,113 @@
+.site #about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.site #about .introcopy {
+  min-width: 0;
+}
+
+.site #about .hero-geometry {
+  border: 0;
+  padding: 0 0 0 16px;
+  max-width: 320px;
+  justify-self: center;
+}
+
+.site #about .heading-display {
+  font-size: clamp(32px, 4.2vw, 72px);
+}
+
+.hero-geometry label {
+  grid-template-columns: 42px 32px minmax(0, 1fr);
+}
+
+.reactive-lab {
+  border: 1px solid var(--ink);
+  padding: 16px;
+  margin: 16px 0;
+  gap: 12px;
+}
+
+.reactive-lab label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.reactive-lab input[type="range"] {
+  max-width: 100%;
+  flex: 1;
+  min-width: 80px;
+}
+
+.reactive-lab output {
+  font: bold 20px monospace;
+  color: var(--accent);
+}
+
+.reactive-lab pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.reactive-lab .event-log {
+  min-height: 60px;
+}
+
+.experiment-toggle {
+  display: block;
+  margin: 12px 0;
+}
+
+@media (max-width: 900px) {
+  .site #about {
+    grid-template-columns: 1fr;
+  }
+
+  .site #about .hero-geometry {
+    padding: 0;
+    max-width: 320px;
+    justify-self: start;
+  }
+}
+
+app-math-geometry {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+
+.site #about app-math-geometry .hero-geometry {
+  margin-inline: auto;
+}
+
+.hero-geometry svg {
+  touch-action: none;
+  cursor: grab;
+}
+
+.experiment-toggle {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.toolbody dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font: 12px monospace;
+}
+
+.toolbody dd {
+  margin: 0;
+  text-align: right;
+}

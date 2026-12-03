@@ -1,0 +1,99 @@
+.surface-picker {
+  position: relative;
+  width: 100%;
+  margin: 6px 0;
+}
+
+.surface-trigger {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+}
+
+.surface-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+}
+
+.surface-options button {
+  width: 100%;
+  text-align: left;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+.surface-options button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bartext);
+}
+
+.pixel-picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.pixel-current {
+  width: 34px !important;
+  height: 22px;
+  padding: 0 !important;
+  border: 1px solid var(--ink) !important;
+}
+
+.pixel-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 20;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  padding: 6px;
+  width: 180px;
+  box-shadow: 3px 3px var(--ink);
+}
+
+.pixel-pop input {
+  width: 100%;
+  margin-top: 6px;
+  font: inherit;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.pixel-field {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  position: relative;
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.pixel-field span {
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+.pixel-marker {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  box-shadow: 0 0 0 1px black;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.pixel-pop input[type="range"] {
+  width: 100%;
+  margin: 6px 0 0;
+}

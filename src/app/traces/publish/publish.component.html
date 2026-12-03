@@ -1,0 +1,25 @@
+<dialog
+  #publishDialog
+  class="trace-dialog trace-publish-native"
+  tabindex="0"
+  aria-label="Leave a trace"
+  (cancel)="cancel($event)"
+  (click)="outside($event, publishDialog)"
+  (keydown.escape)="cancel($event)"
+>
+  @if (a.draft()) {
+    <div class="heading-section">Leave a trace.</div>
+    <div>Your creation will be publicly visible in Traces.</div>
+    <label class="trace-name"
+      >Name (optional)<input #name maxlength="40" autocomplete="off"
+    /></label>
+    @if (a.error()) {
+      <div role="alert">{{ a.error() }}</div>
+    }
+    <div class="trace-dialog-actions">
+      <button [disabled]="a.busy()" (click)="a.publish(name.value)">
+        {{ a.busy() ? "Publishing…" : "Leave a trace" }}</button
+      ><button [disabled]="a.busy()" (click)="close()">Cancel</button>
+    </div>
+  }
+</dialog>

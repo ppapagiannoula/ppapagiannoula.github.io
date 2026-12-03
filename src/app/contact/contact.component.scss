@@ -1,0 +1,107 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.circuit-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+  touch-action: none;
+}
+
+.board {
+  fill: var(--paper);
+  stroke: var(--ink);
+}
+
+.hole {
+  fill: var(--ink);
+  opacity: 0.45;
+}
+
+text {
+  font: 11px monospace;
+  fill: var(--ink);
+}
+
+.plug {
+  cursor: grab;
+  touch-action: none;
+}
+
+.plug:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+label {
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  align-items: center;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.circuit-status {
+  font: 11px/1.6 monospace;
+  border-top: 1px solid currentColor;
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.energized {
+  animation: pulse 1.5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .energized {
+    animation: none;
+  }
+}
+
+label {
+  display: flex;
+  gap: 8px;
+}
+
+label input {
+  flex: 1;
+  width: auto;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.contact-actions > * {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid var(--ink);
+  background: var(--secondary);
+  color: var(--ink);
+  font: 12px monospace;
+}

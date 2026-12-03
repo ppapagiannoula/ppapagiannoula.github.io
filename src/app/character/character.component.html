@@ -1,0 +1,188 @@
+<div class="scene" [attr.data-activity]="activity()">
+  <svg
+    viewBox="0 0 300 205"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.35"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <g class="normal">
+      <path
+        d="M80 111Q62 111 64 132L68 155Q69 162 88 162H119M87 162V184M73 188L87 184 102 188"
+      />
+      <circle cx="73" cy="189" r="3" />
+      <circle cx="102" cy="189" r="3" />
+      <path
+        dn="M100 145Q123 140 133 151L140 170 135 185H123L124 170 104 163 94 183H82L88 158Z"
+        fill="currentColor"
+      />
+      <path
+        d="M82 183Q77 189 82 192H101Q105 188 94 183M123 185Q118 191 125 193H145Q149 188 135 185"
+        fill="var(--paper,white)"
+      />
+      <path
+        d="M95 105Q111 96 128 107Q139 118 136 144Q118 154 91 143Q86 120 95 105Z"
+        [attr.fill]="colors[outfit()]"
+      />
+      <g class="head">
+        <path
+          d="M81 79Q72 44 103 34Q139 24 150 56Q157 86 137 101L120 106Q94 105 81 79Z"
+          fill="var(--paper,white)"
+        />
+        <path
+          d="M83 83Q67 70 78 47Q91 24 119 31Q144 32 150 57Q133 58 122 45Q111 65 91 63L93 91Q84 106 75 100Q85 92 83 83Z"
+          fill="currentColor"
+        />
+        <path d="M94 72Q84 65 86 77Q88 83 94 82" />
+        <g class="eyes" stroke-width="2.8">
+          <path d="M119 72v2M139 72v2" />
+        </g>
+        <path d="M126 85q4 4 8 0" />
+        <path
+          d="M108 81h4M141 81h4"
+          stroke="var(--secondary)"
+          stroke-width="2"
+        />
+      </g>
+      <g class="arm">
+        <path
+          d="M122 114Q131 111 135 124L147 137 165 136Q174 136 172 142Q170 146 145 146Q139 146 127 134"
+          fill="var(--paper,white)"
+        />
+      </g>
+      <rect
+        x="55"
+        y="147"
+        width="205"
+        height="7"
+        rx="3.5"
+        fill="var(--paper,white)"
+      />
+      <path d="M66 154V191M249 154V191" stroke-width="3" />
+      <g>
+        <rect
+          x="178"
+          y="67"
+          width="63"
+          height="58"
+          rx="9"
+          fill="var(--paper,white)"
+        />
+        <rect x="184" y="73" width="51" height="41" rx="5" />
+        <path
+          d="M191 82h17M191 89h30M191 96h22"
+          stroke="var(--accent,currentColor)"
+        />
+        <path class="cursor" d="M191 103h5" stroke-width="2" />
+        <path d="M205 125v14M195 140h29" />
+        <circle cx="230" cy="120" r="1" />
+      </g>
+      <path d="M153 141h32q5 0 7 6h-43q0-4 4-6Z" fill="var(--paper,white)" />
+      <g class="cup">
+        <rect
+          x="244"
+          y="130"
+          width="13"
+          height="17"
+          rx="4"
+          fill="var(--paper,white)"
+        />
+        <path d="M257 133q10-2 7 6-2 4-7 3M249 125q-3-4 0-7" />
+      </g>
+      <g
+        class="sleepmark"
+        stroke="none"
+        fill="currentColor"
+        font-family="monospace"
+      >
+        <text x="151" y="57" font-size="13">z</text>
+        <text x="166" y="43" font-size="18">Z</text>
+      </g>
+      <text
+        class="question"
+        x="153"
+        y="39"
+        font-size="22"
+        fill="currentColor"
+        stroke="none"
+      >
+        ?
+      </text>
+    </g>
+    <g class="cloud">
+      <path
+        d="M78 129Q48 132 55 105Q35 83 65 70Q62 40 95 49Q114 20 140 44Q167 20 187 49Q222 33 230 66Q265 70 251 98Q273 128 237 135Q224 165 194 147Q168 176 142 151Q111 173 96 147Q69 153 78 129Z"
+        fill="var(--paper,white)"
+      />
+      <path
+        d="M88 84q-16 12 0 23M122 57q18 5 12 20M185 70q-20 8-12 24M219 110q-14-14-25 0M120 130q-15-17-28-4M154 135q12-19 25-8"
+      />
+      <path
+        d="M43 55l-12-9M35 87H19M259 52l12-12M271 111l15 5M63 150l-12 10M245 154l12 10"
+      />
+      <path
+        d="M72 30l4 9 10 1-8 6 3 10-9-6-8 6 3-10-8-6 10-1Z M232 22l4 9 10 1-8 6 3 10-9-6-8 6 3-10-8-6 10-1Z"
+        fill="var(--pop)"
+      />
+      <path
+        d="M133 100q-8-8 0-14l7-6q5-4 8 1l8 9q4 6-2 10l-9 5Z M178 110q-7-7 0-13l9-5q6-3 9 3l5 9q2 6-5 9l-10 3Z"
+        fill="var(--paper,white)"
+      />
+    </g>
+  </svg>
+  <button
+    class="hit person"
+    aria-label="Interact with developer; double click to change outfit"
+    (click)="interact()"
+    (dblclick)="changeOutfit()"
+  ></button
+  ><button
+    class="hit computer"
+    aria-label="Debug computer"
+    (click)="interact('debug')"
+  ></button
+  ><button
+    class="hit mug"
+    aria-label="Coffee break"
+    (click)="interact('coffee')"
+  ></button>
+</div>
+
+<div class="character-controls">
+  <div class="actions">
+    <button
+      (click)="selectActivity('work')"
+      [attr.aria-pressed]="activity() === 'work'"
+    >
+      Work</button
+    ><button
+      (click)="selectActivity('sleep')"
+      [attr.aria-pressed]="activity() === 'sleep'"
+    >
+      Sleep</button
+    ><button
+      (click)="selectActivity('coffee')"
+      [attr.aria-pressed]="activity() === 'coffee'"
+    >
+      Drink</button
+    ><button
+      (click)="selectActivity('debug')"
+      [attr.aria-pressed]="activity() === 'debug'"
+    >
+      Debug
+    </button>
+  </div>
+  <div class="outfits">
+    <span>Shirt /</span>
+    @for (color of colors; track $index) {
+      <button
+        [style.background]="color"
+        [attr.aria-label]="'Shirt colour ' + ($index + 1)"
+        [attr.aria-pressed]="outfit() === $index"
+        (click)="selectOutfit($index)"
+      ></button>
+    }
+  </div>
+</div>

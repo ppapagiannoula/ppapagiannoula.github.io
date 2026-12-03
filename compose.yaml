@@ -1,0 +1,28 @@
+name: ppapagiannoula-site
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: traces
+      POSTGRES_USER: traces
+      POSTGRES_PASSWORD: local-dev-only
+    volumes:
+      - traces-data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U traces]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgres://traces:local-dev-only@db:5432/traces
+      ALLOWED_ORIGINS: http://localhost:4200,http://127.0.0.1:4200
+    ports:
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  traces-data:
+    name: ${TRACES_VOLUME:-ppapagiannoula-traces-data}

@@ -1,0 +1,57 @@
+.trace-delete-overlay {
+  position: absolute;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+}
+
+.trace-delete-overlay[hidden] {
+  display: none !important;
+}
+
+.theme-palette-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+  margin-bottom: 16px;
+}
+
+.theme-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.theme-token {
+  display: flex;
+  flex: 1 1 40%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  text-transform: capitalize;
+}
+
+.theme-checks {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.pixel-pop button {
+  width: 100%;
+  margin-top: 6px;
+}
+
+.pixel-pop small {
+  display: block;
+  font-size: 0.7rem;
+}
+
+.contact-note .heading-section {
+  line-height: 1.08;
+}

@@ -1,0 +1,284 @@
+.popup-content {
+  padding: 16px;
+}
+
+.popup-content iframe {
+  width: 100%;
+  height: min(60vh, 600px);
+  border: 1px solid currentColor;
+}
+
+.project-popup {
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.site,
+.site[data-theme="electric"] {
+  --accent: #2100ef;
+  --pop: #e0ff00;
+  --surface: #fff;
+  --ground: #e7e4ff;
+  --secondary: #c6baff;
+  --ink: #111;
+  --bartext: #fff;
+
+  --paper: var(--surface);
+}
+
+.site[data-theme="candy"] {
+  --accent: #a30065;
+  --pop: #ffda00;
+  --surface: #fff2fb;
+  --ground: #b9deff;
+  --secondary: #ff8fd3;
+  --ink: #401039;
+  --bartext: #fff;
+
+  --paper: var(--surface);
+}
+
+.site[data-theme="mono"] {
+  --accent: #111;
+  --pop: #fff;
+  --surface: #fff;
+  --ground: #e7e7e7;
+  --secondary: #ddd;
+  --ink: #111;
+  --bartext: #fff;
+
+  --paper: var(--surface);
+}
+
+.site {
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.site header,
+.site .front,
+.site #work,
+.site footer,
+.site #drawing,
+.site .toolbox {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.site #about,
+.site .ticker {
+  background: var(--pop);
+}
+
+.site .bar,
+.site .strip,
+.site .panelhead,
+.site .tooltabs .on {
+  background: var(--accent);
+  color: var(--bartext);
+}
+
+.site button {
+  border-color: var(--ink);
+}
+
+.site .project,
+.site .primary {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.site .project:hover {
+  background: var(--pop);
+}
+
+.site #work,
+.site footer,
+.site #drawing {
+  padding: 0;
+  margin: 18px 2vw;
+  border: 2px solid var(--ink);
+}
+
+.panelhead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 16px;
+  font: bold 20px monospace;
+}
+
+.panelhead b {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 2px 9px;
+  font-size: 23px;
+}
+
+.panelbody {
+  padding: 20px;
+}
+
+.panelbody[hidden] {
+  display: none !important;
+}
+
+#projects .panelbody {
+  padding: 0;
+}
+
+.project-popup {
+  width: min(440px, 100%);
+  background: var(--pop);
+  box-shadow: 8px 8px var(--ink);
+  border-color: var(--ink);
+}
+
+.popup-content {
+  padding: 20px;
+  gap: 12px;
+}
+
+.popup-content .heading-section,
+.popup-content .body-copy {
+  margin: 0;
+}
+
+.popup-content .stack {
+  font: 13px monospace;
+}
+
+.popup-content .actions {
+  display: flex;
+  margin: 12px 0 0;
+  gap: 12px;
+}
+
+.launch {
+  display: block;
+  text-align: center;
+  padding: 15px;
+  background: var(--secondary);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--ink);
+  font-weight: bold;
+  color: var(--ink);
+}
+
+.contact-body {
+  gap: 16px;
+}
+
+.contact-note {
+  background: var(--pop);
+  padding: 20px;
+}
+
+.contact-note .heading-section {
+  font-size: clamp(50px, 8vw, 100px);
+  line-height: 0.85;
+  margin: 15px 0;
+}
+
+.contact-links {
+  gap: 8px;
+  align-content: center;
+}
+
+.contact-links a,
+.contact-links button {
+  padding: 14px;
+  border: 1px solid var(--ink);
+  background: var(--secondary);
+  color: var(--ink);
+  text-align: left;
+}
+
+.draw-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.draw-controls label,
+.draw-controls .ink-control {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.draw-controls input {
+  width: auto;
+  max-width: 100px;
+}
+
+.drawing {
+  display: block;
+  width: min(100%, 760px);
+  border: 2px solid var(--ink);
+  background: white;
+  touch-action: none;
+}
+
+.skin-choice {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 4px 0;
+  text-transform: uppercase;
+}
+
+.skin-choice[data-skin="electric"] {
+  background: #e0ff00;
+  color: #2100ef;
+}
+
+.skin-choice[data-skin="candy"] {
+  background: #ffda00;
+  color: #a30065;
+}
+
+.skin-choice[data-skin="mono"] {
+  background: white;
+  color: #111;
+}
+
+.skin-choice[aria-pressed="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+#drawing {
+  margin-bottom: 85px !important;
+}
+
+.toolbody svg {
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .panelbody {
+    padding: 12px;
+  }
+}
+
+.tool-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site .bar .sound-toggle {
+  display: grid;
+  place-items: center;
+  border: 0;
+  min-width: 44px;
+  min-height: 44px;
+}

@@ -1,0 +1,72 @@
+<div class="body-copy">Live measurements · active while inspector is open</div>
+<svg
+  viewBox="0 0 240 60"
+  width="100%"
+  aria-label="Sampled FPS history"
+  role="img"
+>
+  <polyline
+    [attr.points]="chart()"
+    fill="none"
+    stroke="var(--accent)"
+    stroke-width="1.5"
+  />
+</svg>
+<dl>
+  <dt>FPS (sampled)</dt>
+  <dd>{{ fps() }}</dd>
+  <dt>Mean frame interval</dt>
+  <dd>{{ frame() }} ms</dd>
+  <dt>Viewport</dt>
+  <dd>{{ viewport() }}</dd>
+  <dt>DOM nodes</dt>
+  <dd>{{ nodes() }}</dd>
+  <dt>Resource entries</dt>
+  <dd>{{ resources() }}</dd>
+  <dt>Navigation</dt>
+  <dd>{{ s.navigationTime() }} ms</dd>
+  <dt>Storage estimate</dt>
+  <dd>{{ storage() }}</dd>
+  <dt>Archive connection</dt>
+  <dd>{{ archive.status() }}</dd>
+  <dt>WebSocket RTT</dt>
+  <dd>
+    {{ archive.latency() === null ? "Unavailable" : archive.latency() + " ms" }}
+  </dd>
+  <dt>Reconnect attempts</dt>
+  <dd>{{ archive.reconnects() }}</dd>
+  <dt>Messages sent / received</dt>
+  <dd>{{ archive.sent() }} / {{ archive.received() }}</dd>
+  <dt>Long tasks observed</dt>
+  <dd>{{ longTasks() }}</dd>
+</dl>
+<div class="heading-small" role="heading" aria-level="4">Resource timings</div>
+<div class="event-log">
+  @for (r of waterfall(); track $index) {
+    <div>
+      {{ r.name }} · {{ r.duration.toFixed(1) }} ms
+      <svg
+        viewBox="0 0 100 5"
+        width="100%"
+        preserveAspectRatio="none"
+        height="5"
+      >
+        <rect
+          [attr.x]="(r.start / resourceEnd()) * 100"
+          [attr.width]="(r.duration / resourceEnd()) * 100"
+          height="5"
+          fill="var(--accent)"
+        />
+      </svg>
+    </div>
+  }
+</div>
+<button (click)="exportReport()">Export diagnostics JSON</button>
+<div class="heading-small" role="heading" aria-level="4">
+  Application events
+</div>
+<div class="event-log">
+  @for (e of s.events(); track $index) {
+    <div>{{ e.time }} · {{ e.name }}</div>
+  }
+</div>

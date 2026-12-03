@@ -1,0 +1,37 @@
+<div
+  class="site"
+  [class.traces-active]="world()"
+  [attr.data-theme]="s.theme()"
+  [style.--accent]="s.themes.tokens().accent"
+  [style.--ground]="s.themes.tokens().background"
+  [style.--surface]="s.themes.tokens().surface"
+  [style.--pop]="s.themes.tokens().highlight"
+  [style.--secondary]="s.themes.tokens().secondary"
+  [style.--ink]="s.themes.tokens().text"
+  [style.--bartext]="s.themes.barText()"
+>
+  <header>
+    <a class="name" href="/" (click)="navigate($event, '/')"
+      >Paraskevi Papagiannoula</a
+    >
+    <nav aria-label="Main navigation">
+      <a href="/#projects" (click)="navigate($event, '/#projects')">Projects</a
+      ><a href="/#work" (click)="navigate($event, '/#work')">Work</a
+      ><a
+        href="/traces"
+        (click)="navigate($event, '/traces')"
+        [attr.aria-current]="world() ? 'page' : null"
+        >Traces</a
+      ><a href="/#contact" (click)="navigate($event, '/#contact')">Contact</a
+      ><a href="/assets/papagiannoula_cv.pdf" download>CV</a>
+    </nav>
+  </header>
+  @if (world()) {
+    @defer {
+      <app-traces-world />
+    }
+  } @else {
+    <app-portfolio-home />
+  }
+  <app-web-tools /><app-trace-publish />
+</div>

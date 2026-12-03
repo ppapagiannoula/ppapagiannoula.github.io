@@ -1,0 +1,268 @@
+<main id="home">
+  <div class="front">
+    <section id="about">
+      <div class="introcopy">
+        <small>Personal website / Athens</small>
+        <div class="heading-display" role="heading" aria-level="1">
+          Software<br />engineer<span>!</span>
+        </div>
+        <div class="body-copy">
+          I like mathematics, pixels and little machines. Usually found building
+          things, breaking things or overengineering things that probably didn't
+          need to exist. Almost always with a coffee in hand.
+        </div>
+      </div>
+      <app-math-geometry />
+    </section>
+    <section id="projects">
+      <div class="heading-section panelhead" role="heading" aria-level="2">
+        Project index
+      </div>
+      <div class="panelbody">
+        @for (project of s.projects; track project.id) {
+          <button
+            class="project"
+            (click)="openProject(project.id, projectDialog)"
+          >
+            <div>
+              <small>{{ project.category }}</small
+              ><strong>{{ project.name }}</strong
+              ><small>{{ project.stack }}</small>
+            </div>
+            <img
+              class="index-favicon"
+              [src]="
+                project.id === 'cd'
+                  ? 'assets/cd-player.svg'
+                  : 'assets/woohp.svg'
+              "
+              alt=""
+            />
+          </button>
+        }
+      </div>
+    </section>
+  </div>
+  <div class="ticker">
+    <span>
+      SOFTWARE / MATHEMATICS / HARDWARE / SOFTWARE / MATHEMATICS / HARDWARE /
+    </span>
+  </div>
+  <section id="work">
+    <button
+      class="panelhead"
+      (click)="s.toggle('work')"
+      [attr.aria-expanded]="!s.collapsed().includes('work')"
+    >
+      <span>Work.</span><b>{{ s.collapsed().includes("work") ? "+" : "−" }}</b>
+    </button>
+    <div class="panelbody" [hidden]="s.collapsed().includes('work')">
+      <div class="cvgrid">
+        <aside>
+          <a class="primary" href="/assets/papagiannoula_cv.pdf" download
+            >Download CV</a
+          >
+          <app-desk-character />
+        </aside>
+        <div class="timeline" tabindex="0" aria-label="Professional experience">
+          <article>
+            <small>PROFILE</small>
+            <div class="heading-item" role="heading" aria-level="3">
+              Professional summary
+            </div>
+            <div class="body-copy">
+              Front-end software engineer with a BSc in Mathematics,
+              specializing in Angular, TypeScript and reactive web applications.
+              Experienced in scalable front-end architecture, real-time systems,
+              reusable component libraries and web performance optimization,
+              with a strong interest in creative coding and computational
+              mathematics.
+            </div>
+          </article>
+          <article>
+            <small>SEP 2025 — PRESENT · ATHENS, GREECE</small>
+            <div class="heading-item" role="heading" aria-level="3">
+              Novibet
+            </div>
+            <div class="body-copy">Front-End Software Engineer</div>
+            <div class="body-copy">
+              Developing and maintaining the in-house sportsbook platform using
+              Angular 21, with reusable components, reactive state management
+              and real-time interfaces.
+            </div>
+            <div class="body-copy">
+              Main contributor to Conditional Free Bets and Split Free Bets,
+              with additional contributions to Prebuilts.
+            </div>
+            <div class="body-copy">
+              Improving Cumulative Layout Shift (CLS) and Core Web Vitals for a
+              smoother, more stable user experience.
+            </div>
+            <div class="body-copy">
+              Using Claude Code for AI-assisted technical analysis and feature
+              integration, collaborating with UX/UI teams and participating in
+              Agile delivery, code reviews, testing and QA.
+            </div>
+            <small>Angular 21 / TypeScript / RxJS / NGXS / SignalR</small>
+          </article>
+          <article>
+            <small>FEB 2024 — AUG 2025</small>
+            <div class="heading-item" role="heading" aria-level="3">
+              WINGS ICT Solutions
+            </div>
+            <div class="body-copy">Front-End Developer</div>
+            <div class="body-copy">
+              Initiated and led the front-end architecture of WiMove, focusing
+              on scalability, maintainability and performance.
+            </div>
+            <div class="body-copy">
+              Developed a shared monorepo library adopted across 3+ company
+              projects, supporting media streaming, playback and device control.
+            </div>
+            <div class="body-copy">
+              Integrated Keycloak authentication, Chart.js visualizations and
+              Google Maps overlays with live OBU routing.
+            </div>
+            <div class="body-copy">
+              Migrated WingsPark from Angular 7 to Angular 16, resolving legacy
+              dependencies. Contributed to UI/UX redesigns, debugging and major
+              code refactors.
+            </div>
+            <small
+              >Angular 18 / TypeScript / REST APIs / Keycloak / Chart.js /
+              Google Maps</small
+            >
+          </article>
+          <article>
+            <small>AUG 2023 — FEB 2024</small>
+            <div class="heading-item" role="heading" aria-level="3">
+              Morphoses Ltd
+            </div>
+            <div class="body-copy">Front-End Developer</div>
+            <div class="body-copy">
+              Migrated Angular Material to the company’s custom component
+              library, improving UI consistency, performance and
+              maintainability.
+            </div>
+            <div class="body-copy">
+              Increased component reusability to support faster feature
+              development across the platform.
+            </div>
+            <small>Angular / TypeScript / Jest / REST APIs</small>
+          </article>
+          <article>
+            <small>MAR 2023 — JUN 2023</small>
+            <div class="heading-item" role="heading" aria-level="3">
+              National Observatory of Athens
+            </div>
+            <div class="body-copy">Research Intern — Astrostatistics</div>
+            <div class="body-copy">
+              Applied statistical analysis and machine learning to astronomical
+              datasets using Random Forest, Decision Trees and Support Vector
+              Machines.
+            </div>
+            <div class="body-copy">
+              Organized and cleaned over one million data points to improve data
+              pipeline efficiency.
+            </div>
+            <div class="body-copy">
+              Applied PCA and LDA dimensionality reduction, improving
+              classification accuracy by 15–20%.
+            </div>
+            <small
+              >Astrostatistics / Machine Learning / Data Analysis / PCA /
+              LDA</small
+            >
+          </article>
+          <article>
+            <small>EDUCATION · 2015 — 2024</small>
+            <div class="heading-item" role="heading" aria-level="3">
+              University of Patras
+            </div>
+            <div class="body-copy">BSc in Mathematics</div>
+            <div class="body-copy">
+              Academic background in mathematical reasoning and analytical
+              problem-solving.
+            </div>
+          </article>
+          <article>
+            <small>CERTIFICATIONS · 2022 — 2023</small>
+            <div class="heading-item" role="heading" aria-level="3">
+              SAE Institute of Athens
+            </div>
+            <div class="body-copy">Front-End Development Certificate</div>
+            <div class="body-copy">Back-End Development Certificate</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer id="contact">
+    <button
+      class="panelhead"
+      (click)="s.toggle('contact')"
+      [attr.aria-expanded]="!s.collapsed().includes('contact')"
+    >
+      <span>Let's talk.</span
+      ><b>{{ s.collapsed().includes("contact") ? "+" : "−" }}</b>
+    </button>
+    <div
+      class="panelbody contact-body"
+      [hidden]="s.collapsed().includes('contact')"
+    >
+      <div class="contact-note">
+        <small>INBOX / OPEN</small>
+        <div class="heading-section" role="heading" aria-level="2">
+          Say<br />hello!
+        </div>
+        <div class="body-copy">
+          Interested in working together? I'm always open to discussing
+          front-end engineering, creative coding and new technical challenges.
+        </div>
+      </div>
+      <div class="contact-links">
+        @defer (on viewport) {
+          <app-contact-circuit />
+        } @placeholder {
+          <div>Contact circuit</div>
+        }
+      </div>
+    </div>
+  </footer>
+</main>
+<dialog
+  #projectDialog
+  tabindex="0"
+  class="project-popup project-native-dialog"
+  aria-label="Project preview"
+  (click)="closeOutside($event, projectDialog)"
+  (keydown.escape)="projectDialog.close()"
+>
+  <div class="bar">
+    {{ s.selected().name }}
+    <button (click)="projectDialog.close()" aria-label="Close project preview">
+      ×
+    </button>
+  </div>
+  <div class="popup-content">
+    <div class="heading-section" role="heading" aria-level="2">
+      {{ s.selected().name }}
+    </div>
+    <div class="body-copy">{{ s.selected().description }}</div>
+    <div class="body-copy stack">{{ s.selected().stack }}</div>
+    <div class="actions">
+      @if (s.selected().site; as site) {
+        <a
+          class="launch"
+          [href]="site"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open project</a
+        >
+      }
+      <a [href]="s.selected().repo" target="_blank" rel="noopener noreferrer"
+        >GitHub</a
+      >
+    </div>
+  </div>
+</dialog>

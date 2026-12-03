@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>404 / NOT FOUND</title>
+    <meta name="robots" content="noindex" />
+    <style>
+        .error-heading {
+            font: inherit;
+            margin-block: .67em
+        }
+
+        body {
+            background: #000;
+            color: #eee;
+            font: 13px/1.6 monospace;
+            margin: 0;
+            padding: clamp(20px, 5vw, 70px)
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            max-width: 760px
+        }
+
+        a {
+            color: white
+        }
+
+        #cursor {
+            display: inline-block;
+            width: 9px;
+            height: 15px;
+            background: white;
+            vertical-align: middle;
+            animation: blink 1s steps(1) infinite
+        }
+
+        .glitch {
+            position: fixed;
+            background: white;
+            pointer-events: none;
+            animation: fade .65s both
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        @keyframes fade {
+            to {
+                opacity: 0;
+                transform: translateX(15px)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important
+            }
+
+            .glitch {
+                display: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <div class="error-heading" role="heading" aria-level="1">ERROR / 404_NOT_FOUND</div>
+        <pre><span id="output"></span><span id="cursor"></span></pre><a href="/">[ RETURN HOME ]</a>
+    </main>
+    <script src="/sound-effects.js"></script>
+    <script>
+        (() => { if (/^\/traces\/?$/.test(location.pathname)) { try { sessionStorage.setItem('portfolio-route', '/traces' + location.search); } catch { /* Storage unavailable; return home. */ } location.replace('/'); return; } const path = new URLSearchParams(location.search).get("route") || location.pathname + location.search; const external = /^\/(cd-player|woohp-3d)(\/|$)/.test(path); if (!external && location.pathname != '/hjhgfds') history.replaceState(null, '', '/hjhgfds'); const msg = 'REQUESTED ROUTE: ' + path + '\n\n> Resolving requested resource...\n> Checking portfolio routes...\n> Resource not found.\n\nEXCEPTION: PAGE_UNDEFINED\n\nThe page you are looking for exists somewhere else. Probably.\n\nSTATUS: LOST IN THE DOM.'; const out = document.getElementById('output'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) { out.textContent = msg; return } let i = 0; window.playPortfolioEffect?.("glitch"); const timer = setInterval(() => { i += 3; out.textContent = msg.slice(0, i); if (i % 24 === 0) { const g = document.createElement('span'); g.className = 'glitch'; Object.assign(g.style, { left: Math.random() * 90 + '%', top: Math.random() * 85 + '%', width: 15 + Math.random() * 70 + 'px', height: 5 + Math.random() * 15 + 'px' }); document.body.append(g); setTimeout(() => g.remove(), 700) } if (i >= msg.length) clearInterval(timer) }, 35) })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+#projects .heading-section.panelhead {
+  margin: 0;
+  letter-spacing: 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.site .project {
+  padding: 20px;
+  gap: 16px;
+}
+
+.project .index-favicon {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.site .project strong {
+  font-size: clamp(24px, 3vw, 45px);
+}
+
+.timeline {
+  max-height: 420px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  padding-right: 18px;
+  overscroll-behavior: contain;
+}
+
+.timeline article {
+  padding: 22px 0;
+}
+
+.timeline article .body-copy {
+  margin: 10px 0;
+}
+
+.hero-geometry {
+  max-width: none;
+  padding: 20px;
+  margin: 0;
+  width: 100%;
+  border-top: 1px solid var(--ink);
+}
+
+.hero-geometry svg {
+  max-height: 250px;
+}
+
+.hero-geometry label {
+  display: grid;
+  margin: 12px 0;
+}
+
+.hero-geometry input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.introcopy {
+  max-width: 100%;
+}
+
+.introcopy .body-copy {
+  max-width: 42ch;
+  font-weight: 400;
+}
+
+.capabilities {
+  margin: 20px 0;
+}
+
+.capabilities details {
+  padding: 16px 0;
+}
+
+.capabilities summary {
+  font-weight: bold;
+}
+
+.stream-lab {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--ink);
+}
+
+.stream-lab label {
+  display: block;
+  margin: 12px 0;
+}
+
+.operator-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.operator-list button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bartext);
+}
+
+.event-log {
+  font: 12px/1.8 monospace;
+  max-height: 180px;
+  overflow: auto;
+  min-height: 80px;
+  border: 1px solid var(--ink);
+  padding: 10px;
+}
+
+.site .panelbody {
+  padding: 24px;
+}
+
+.site #projects .panelbody {
+  padding: 0;
+}
+
+@media (max-width: 760px) {
+  .site .panelbody {
+    padding: 16px;
+  }
+
+  .hero-geometry {
+    padding: 16px;
+  }
+
+  .timeline {
+    max-height: 420px;
+  }
+
+  .site .project {
+    padding: 16px;
+  }
+
+  .project .index-favicon {
+    width: 36px;
+    height: 36px;
+  }
+}

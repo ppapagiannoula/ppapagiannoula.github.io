@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+coverage/
+.env
+.env.*
+*.sql
+*.dump
+__pycache__/
+*.pyc
+.DS_Store
+
+out-tsc/
+*.tsbuildinfo
+__MACOSX/

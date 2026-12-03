@@ -1,0 +1,103 @@
+<section class="traces-world">
+  <div class="heading-display" role="heading" aria-level="1">TRACES.</div>
+  <div class="trace-subtitle">You were here. Leave something behind.</div>
+  <div class="trace-controls">
+    <button (click)="grid.set(!grid())" [attr.aria-pressed]="grid()">
+      Grid {{ grid() ? "on" : "off" }}
+    </button>
+    <button (click)="motion.set(!motion())" [attr.aria-pressed]="motion()">
+      Motion {{ motion() ? "on" : "off" }}
+    </button>
+    <button (click)="angle = 0; pitch = 0; zoom = 1">Reset camera</button>
+    <button
+      (click)="connections.set(!connections())"
+      [attr.aria-pressed]="connections()"
+    >
+      Connections {{ connections() ? "on" : "off" }}
+    </button>
+    <span role="status">{{ a.status() }} / {{ a.traces().length }} traces</span>
+  </div>
+  <div class="trace-stage" [class.grid-on]="grid()">
+    <canvas
+      #archiveCanvas
+      aria-label="Spatial archive, drag to orbit"
+      (pointerdown)="down($event)"
+      (pointermove)="move($event)"
+      (pointerup)="up($event)"
+      (pointercancel)="drag = false"
+      (wheel)="wheel($event)"
+    ></canvas>
+    <button
+      #deleteBin
+      type="button"
+      class="trace-delete trace-delete-overlay"
+      aria-label="Delete your trace"
+      hidden
+      (click)="openDelete(confirmDialog)"
+    >
+      <svg
+        viewBox="0 0 16 16"
+        width="14"
+        height="14"
+        fill="none"
+        stroke="currentColor"
+      >
+        <path d="M2 4h12M6 4V2h4v2M4 4l1 10h6l1-10M7 6v6M9 6v6" />
+      </svg>
+    </button>
+    @if (!a.traces().length) {
+      <div class="trace-empty">
+        {{
+          a.status() === "Live"
+            ? "Nothing left behind yet."
+            : "Archive temporarily unavailable."
+        }}
+      </div>
+    }
+  </div>
+  <div class="trace-controls">
+    @for (f of a.traces(); track f.id) {
+      <div class="trace-entry">
+        <button
+          [attr.aria-pressed]="selected()?.id === f.id"
+          (click)="select(f)"
+        >
+          {{ f.payload.kind }} / {{ f.author || "Somebody" }}
+        </button>
+      </div>
+    }
+  </div>
+  @if (selected(); as current) {
+    @if (!a.owns(current.id)) {
+      <div class="body-copy">
+        This browser has no deletion key for this trace.
+      </div>
+    }
+  }
+  @if (a.error()) {
+    <div role="alert">{{ a.error() }}</div>
+  }
+  <dialog
+    #confirmDialog
+    class="trace-dialog trace-confirm"
+    aria-labelledby="delete-title"
+    (cancel)="cancelDelete($event, confirmDialog)"
+    (click)="backdropDelete($event, confirmDialog)"
+    (keydown.enter)="keyboardBackdrop($event, confirmDialog)"
+    (keydown.space)="keyboardBackdrop($event, confirmDialog)"
+    tabindex="0"
+  >
+    <div id="delete-title" class="heading-section">Delete this trace?</div>
+    <div>This action cannot be undone.</div>
+    @if (a.error()) {
+      <div role="alert">{{ a.error() }}</div>
+    }
+    <div class="trace-dialog-actions">
+      <button autofocus [disabled]="deleting()" (click)="confirmDialog.close()">
+        Cancel</button
+      ><button [disabled]="deleting()" (click)="confirmDelete(confirmDialog)">
+        {{ deleting() ? "Deleting…" : "Delete" }}
+      </button>
+    </div>
+  </dialog>
+</section>

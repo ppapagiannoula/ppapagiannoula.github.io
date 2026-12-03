@@ -1,0 +1,92 @@
+<div class="hero-geometry">
+  <svg
+    viewBox="0 0 440 350"
+    aria-label="Projected three-dimensional mathematical geometry"
+    (pointerdown)="start($event)"
+    (pointermove)="move($event)"
+    (pointerup)="drag = false"
+    (pointercancel)="drag = false"
+    (lostpointercapture)="drag = false"
+  >
+    @for (line of lines(); track $index) {
+      <path
+        [attr.d]="line"
+        fill="none"
+        stroke="currentColor"
+        [attr.stroke-width]="surface() === 'Torus knot' ? 2 : 1"
+      />
+    }
+  </svg>
+  ><small>FIG. 01 / {{ surface() }}</small>
+  <div class="surface-picker" (focusout)="closeDropdown($event)">
+    <button
+      class="surface-trigger"
+      aria-label="Mathematical surface"
+      [attr.aria-expanded]="dropdown()"
+      (click)="dropdown.set(!dropdown())"
+      (keydown.escape)="dropdown.set(false)"
+    >
+      {{ surface() }} <span>▾</span>
+    </button>
+    @if (dropdown()) {
+      <div class="surface-options">
+        @for (item of surfaces; track item) {
+          <button
+            [attr.aria-pressed]="surface() === item"
+            (click)="choose(item)"
+            (keydown.escape)="dropdown.set(false)"
+          >
+            {{ item }}
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  @if (surface() === "Torus knot") {
+    <label
+      >P <output>{{ p() }}</output
+      ><input
+        type="range"
+        min="1"
+        max="9"
+        [value]="p()"
+        (input)="
+          p.set(s.numeric($event)); s.visit('Geometry explorer')
+        " /></label
+    ><label
+      >Q <output>{{ q() }}</output
+      ><input
+        type="range"
+        min="1"
+        max="9"
+        [value]="q()"
+        (input)="q.set(s.numeric($event)); s.visit('Geometry explorer')"
+    /></label>
+  }
+  <label
+    >Rotate <output>{{ rotation() }}°</output
+    ><input
+      type="range"
+      min="0"
+      max="360"
+      [value]="rotation()"
+      (input)="rotation.set(s.numeric($event))" /></label
+  ><label
+    >Zoom <output>{{ zoom() }}</output
+    ><input
+      type="range"
+      min="0.5"
+      max="1.5"
+      step="0.1"
+      [value]="zoom()"
+      (input)="zoom.set(s.numeric($event))"
+  /></label>
+  <div class="geometry-actions">
+    <button (click)="auto.set(!auto())">
+      {{ auto() ? "Pause" : "Auto rotate" }}
+    </button>
+    <button (click)="reset()">Reset</button
+    ><button (click)="archive.open(snapshot())">Leave a trace</button>
+  </div>
+</div>

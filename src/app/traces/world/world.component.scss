@@ -1,0 +1,24 @@
+.trace-confirm:not([open]) {
+  display: none;
+}
+
+.trace-confirm {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  max-width: 90vw;
+}
+
+.trace-confirm::backdrop {
+  background: #0006;
+}
+
+.trace-delete-overlay {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.trace-delete-overlay:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}

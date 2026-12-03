@@ -1,0 +1,175 @@
+:root {
+  --paper: #fff;
+  --ink: #111;
+
+  background: #fff;
+}
+
+.site {
+  --accent: #1800ff;
+  --pop: #d9ff00;
+
+  min-height: 100vh;
+}
+
+header {
+  padding: 14px 3vw;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.name {
+  font-weight: bold;
+  font-size: 19px;
+  letter-spacing: -0.04em;
+}
+
+nav {
+  font: 15px monospace;
+  flex-wrap: wrap;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+header .name {
+  color: #111;
+  text-decoration: none;
+}
+
+section,
+footer {
+  padding: 30px 3vw;
+  scroll-margin-top: 12px;
+  border-bottom: 1px solid #111;
+}
+
+.heading-display {
+  font-size: clamp(54px, 9vw, 145px);
+  line-height: 0.83;
+  letter-spacing: -0.085em;
+  margin: 20px 0;
+}
+
+.heading-display span {
+  font-size: 1em;
+  color: var(--accent);
+}
+
+.heading-section {
+  margin: 0 0 24px;
+}
+
+.heading-item {
+  font-size: clamp(22px, 3vw, 38px);
+}
+
+.ticker {
+  margin: 24px -3vw 0;
+  background: #fff;
+  color: #111;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 9px 0;
+}
+
+.ticker span {
+  display: inline-block;
+  animation: slide 22s linear infinite;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.primary,
+button {
+  border: 1px solid #111;
+  border-radius: 2px;
+  background: #fff;
+  color: #111;
+  padding: 10px 14px;
+  font: 14px monospace;
+}
+
+.primary,
+.project.on {
+  background: #fff;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.project.on {
+  box-shadow: inset 4px 0 var(--accent);
+}
+
+.project {
+  border-radius: 0;
+  border-bottom: 1px solid #111;
+}
+
+.cvgrid {
+  grid-template-columns: 1fr 3fr;
+}
+
+.timeline article {
+  padding: 12px 0;
+}
+
+details {
+  border-top: 1px solid;
+  padding: 12px 0;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+footer {
+  background: #fff;
+  color: #111;
+  padding-bottom: 90px;
+}
+
+.skin {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  background: #fff;
+  border: 1px solid #111;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  z-index: 6;
+  font: 12px monospace;
+}
+
+.skin button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+.skin button[aria-pressed="true"] {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .cvgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker span {
+    animation: none;
+  }
+}
