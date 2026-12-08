@@ -20,16 +20,25 @@
       </div>
       <div class="panelbody">
         @for (project of s.projects; track project.id) {
-        <button class="project" (click)="openProject(project.id, projectDialog)">
-          <div>
-            <small>{{ project.category }}</small><strong>{{ project.name }}</strong><small>{{ project.stack }}</small>
-          </div>
-          <img class="index-favicon" [src]="
+          <button
+            class="project"
+            (click)="openProject(project.id, projectDialog)"
+          >
+            <div>
+              <small>{{ project.category }}</small
+              ><strong>{{ project.name }}</strong
+              ><small>{{ project.stack }}</small>
+            </div>
+            <img
+              class="index-favicon"
+              [src]="
                 project.id === 'cd'
                   ? 'assets/cd-player.svg'
                   : 'assets/woohp.svg'
-              " alt="" />
-        </button>
+              "
+              alt=""
+            />
+          </button>
         }
       </div>
     </section>
@@ -40,13 +49,19 @@
     </span>
   </div>
   <section id="work">
-    <button class="panelhead" (click)="s.toggle('work')" [attr.aria-expanded]="!s.collapsed().includes('work')">
+    <button
+      class="panelhead"
+      (click)="s.toggle('work')"
+      [attr.aria-expanded]="!s.collapsed().includes('work')"
+    >
       <span>Work.</span><b>{{ s.collapsed().includes("work") ? "+" : "−" }}</b>
     </button>
     <div class="panelbody" [hidden]="s.collapsed().includes('work')">
       <div class="cvgrid">
         <aside>
-          <a class="primary" href="/assets/papagiannoula_cv.pdf" download>Download CV</a>
+          <a class="primary" href="/assets/papagiannoula_cv.pdf" download
+            >Download CV</a
+          >
           <app-desk-character />
         </aside>
         <div class="timeline" tabindex="0" aria-label="Professional experience">
@@ -81,8 +96,8 @@
             </div>
             <div class="body-copy">
               Using Claude Code for AI-assisted technical analysis and feature
-              integration, as part of a team-wide AI-assisted development workflow, collaborating with UX/UI teams and
-              participating in
+              integration, as part of a team-wide AI-assisted development
+              workflow, collaborating with UX/UI teams and participating in
               Agile delivery, code reviews, testing and QA.
             </div>
             <small>Angular 21 / TypeScript / RxJS / NGXS / SignalR</small>
@@ -110,8 +125,10 @@
               dependencies. Contributed to UI/UX redesigns, debugging and major
               code refactors.
             </div>
-            <small>Angular 18 / TypeScript / REST APIs / Keycloak / Chart.js /
-              Google Maps</small>
+            <small
+              >Angular 18 / TypeScript / REST APIs / Keycloak / Chart.js /
+              Google Maps</small
+            >
           </article>
           <article>
             <small>AUG 2023 — FEB 2024</small>
@@ -149,8 +166,10 @@
               Applied PCA and LDA dimensionality reduction, improving
               classification accuracy by 15–20%.
             </div>
-            <small>Astrostatistics / Machine Learning / Data Analysis / PCA /
-              LDA</small>
+            <small
+              >Astrostatistics / Machine Learning / Data Analysis / PCA /
+              LDA</small
+            >
           </article>
           <article>
             <small>EDUCATION · 2015 — 2024</small>
@@ -176,10 +195,18 @@
     </div>
   </section>
   <footer id="contact">
-    <button class="panelhead" (click)="s.toggle('contact')" [attr.aria-expanded]="!s.collapsed().includes('contact')">
-      <span>Let's talk.</span><b>{{ s.collapsed().includes("contact") ? "+" : "−" }}</b>
+    <button
+      class="panelhead"
+      (click)="s.toggle('contact')"
+      [attr.aria-expanded]="!s.collapsed().includes('contact')"
+    >
+      <span>Let's talk.</span
+      ><b>{{ s.collapsed().includes("contact") ? "+" : "−" }}</b>
     </button>
-    <div class="panelbody contact-body" [hidden]="s.collapsed().includes('contact')">
+    <div
+      class="panelbody contact-body"
+      [hidden]="s.collapsed().includes('contact')"
+    >
       <div class="contact-note">
         <small>INBOX / OPEN</small>
         <div class="heading-section" role="heading" aria-level="2">
@@ -192,16 +219,22 @@
       </div>
       <div class="contact-links">
         @defer (on viewport) {
-        <app-contact-circuit />
+          <app-contact-circuit />
         } @placeholder {
-        <div>Contact circuit</div>
+          <div>Contact circuit</div>
         }
       </div>
     </div>
   </footer>
 </main>
-<dialog #projectDialog tabindex="0" class="project-popup project-native-dialog" aria-label="Project preview"
-  (click)="closeOutside($event, projectDialog)" (keydown.escape)="projectDialog.close()">
+<dialog
+  #projectDialog
+  tabindex="0"
+  class="project-popup project-native-dialog"
+  aria-label="Project preview"
+  (click)="closeOutside($event, projectDialog)"
+  (keydown.escape)="projectDialog.close()"
+>
   <div class="bar">
     {{ s.selected().name }}
     <button (click)="projectDialog.close()" aria-label="Close project preview">
@@ -216,9 +249,17 @@
     <div class="body-copy stack">{{ s.selected().stack }}</div>
     <div class="actions">
       @if (s.selected().site; as site) {
-      <a class="launch" [href]="site" target="_blank" rel="noopener noreferrer">Open project</a>
+        <a
+          class="launch"
+          [href]="site"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open project</a
+        >
       }
-      <a [href]="s.selected().repo" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a [href]="s.selected().repo" target="_blank" rel="noopener noreferrer"
+        >GitHub</a
+      >
     </div>
   </div>
 </dialog>
