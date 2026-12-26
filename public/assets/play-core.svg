@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <!-- pixel handheld console silhouette -->
+  <path fill="#101827" d="M7 2h18v2h2v3h2v18h-2v3h-2v2H7v-2H5v-3H3V7h2V4h2z"/>
+  <path fill="#9bbcc5" d="M8 3h16v1h2v3h2v18h-2v3h-2v1H8v-1H6v-3H4V7h2V4h2z"/>
+  <path fill="#172b3b" d="M8 5h16v1h2v20h-2v1H8v-1H6V6h2z"/>
+  <!-- screen -->
+  <path fill="#07121e" d="M9 7h14v11H9z"/>
+  <path fill="#31536a" d="M10 8h12v9H10z"/>
+  <path fill="#9bc7cf" d="M11 9h2v1h-2zM13 10h2v1h-2zM16 9h2v1h-2zM18 11h2v1h-2zM12 13h2v1h-2zM15 14h2v1h-2zM18 13h2v1h-2z"/>
+  <!-- pixel play symbol -->
+  <path fill="#e0ff00" d="M14 10h2v1h2v1h2v1h-2v1h-2v1h-2z"/>
+  <!-- d-pad -->
+  <path fill="#b6c8c8" d="M8 21h2v-2h2v2h2v2h-2v2h-2v-2H8z"/>
+  <path fill="#9bc7cf" d="M9 21h1v1H9zM11 22h1v1h-1z"/>
+  <!-- action buttons -->
+  <path fill="#f28fc8" d="M21 21h2v2h-2zM24 23h2v2h-2z"/>
+  <path fill="#e0ff00" d="M24 19h2v2h-2z"/>
+  <!-- lower speaker pixels -->
+  <path fill="#9bbcc5" d="M16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1z"/>
+</svg>

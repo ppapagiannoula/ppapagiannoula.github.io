@@ -108,6 +108,17 @@ export class UiService {
       repo: "https://github.com/ppapagiannoula/cd-player",
       site: "https://ppapagiannoula.github.io/cd-player/",
     },
+    {
+      id: "play-core",
+      number: "04",
+      name: "PLAY//CORE",
+      category: "Interactive Experience",
+      stack: "Angular / Three.js / TypeScript / Kotlin",
+      description:
+        "An early-2000s game console brought to life as an interactive browser-based operating system, featuring a 3D console environment, game library, original mini-games, achievements and a native Android companion with phone connectivity.",
+      repo: "https://github.com/ppapagiannoula/play-core",
+      site: "https://ppapagiannoula.github.io/play-core/"
+    },
   ];
   readonly selected = computed(() =>
     this.projects.find((p) => p.id === this.active())!,

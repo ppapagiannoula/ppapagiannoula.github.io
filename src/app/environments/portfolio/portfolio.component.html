@@ -25,16 +25,19 @@
             (click)="openProject(project.id, projectDialog)"
           >
             <div>
-              <small>{{ project.category }}</small
-              ><strong>{{ project.name }}</strong
-              ><small>{{ project.stack }}</small>
+              <small>{{ project.category }}</small>
+              <strong>{{ project.name }}</strong>
+              <small>{{ project.stack }}</small>
             </div>
+    
             <img
               class="index-favicon"
               [src]="
                 project.id === 'cd'
                   ? 'assets/cd-player.svg'
-                  : 'assets/woohp.svg'
+                  : project.id === 'play-core'
+                    ? 'assets/play-core.svg'
+                    : 'assets/woohp.svg'
               "
               alt=""
             />
